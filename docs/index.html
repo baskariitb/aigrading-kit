@@ -23,7 +23,10 @@
   a { color: var(--head); }
   header.hero { background: linear-gradient(135deg, #163a5c 0%, #1f4e79 60%, #2e75b6 100%);
                 color: #fff; padding: 56px 24px 48px; }
-  header.hero .wrap { max-width: 1040px; margin: 0 auto; }
+  header.hero .wrap { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  header.hero .photo { flex: 0 0 auto; width: 190px; height: 190px; border-radius: 18px; overflow: hidden;
+         background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  header.hero .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   header.hero h1 { font-family: 'Crimson Text', serif; font-size: 2.8rem; margin: 0 0 4px; line-height: 1.1; }
   header.hero p { color: #fff; margin: 4px 0; max-width: 700px; opacity: .95; }
   header.hero .sub { font-size: 1.2rem; opacity: .9; }
@@ -91,10 +94,12 @@
     .layout { grid-template-columns: 1fr; gap: 0; }
     nav.toc { position: static; margin-bottom: 24px; }
     header.hero h1 { font-size: 2.2rem; }
+    header.hero .wrap { flex-direction: column-reverse; align-items: flex-start; }
+    header.hero .photo { width: 120px; height: 120px; }
     table.roles td:first-child { width: auto; }
   }
   @media print {
-    nav.toc, .buttons { display: none; }
+    nav.toc, .buttons, header.hero .photo { display: none; }
     .layout { grid-template-columns: 1fr; }
     header.hero { background: none; color: var(--ink); padding: 0 0 12px; }
     header.hero p { color: var(--ink); }
@@ -105,6 +110,7 @@
 
 <header class="hero">
   <div class="wrap">
+    <div class="intro">
     <h1>AI Grading Kit</h1>
     <p class="sub">How the system works</p>
     <p class="by"><a href="https://www.math.iitb.ac.in/~baskar/">S. Baskar</a>, <a href="https://www.math.iitb.ac.in/">Department of Mathematics</a>, <a href="https://www.iitb.ac.in/">IIT Bombay</a></p>
@@ -113,6 +119,8 @@
       <a class="btn ghost" href="https://github.com/baskariitb/aigrading-kit">View on GitHub</a>
       <a class="btn ghost" href="https://www.math.iitb.ac.in/~baskar/">&larr; S. Baskar's homepage</a>
     </div>
+    </div>
+    <a class="photo" href="https://www.math.iitb.ac.in/~baskar/"><img src="baskar.png" alt="S. Baskar"></a>
   </div>
 </header>
 
