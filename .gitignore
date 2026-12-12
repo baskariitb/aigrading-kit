@@ -1,0 +1,22 @@
+# Never publish student data: only the empty EXAMPLE exam is tracked.
+exams/*
+!exams/EXAMPLE/
+exams/EXAMPLE/raw/*
+exams/EXAMPLE/prepared/*
+exams/EXAMPLE/outputs/*
+!exams/EXAMPLE/**/.gitkeep
+raw-backup/
+Claude outputs/
+*.numbers
+*.zip
+
+# Python and system clutter
+__pycache__/
+*.pyc
+.DS_Store
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz

@@ -1,0 +1,90 @@
+{
+  "exam": "",
+  "_exam": "Name of the examination, shown on the marks CSV and in comments.",
+
+  "course": "",
+  "_course": "Course code or name. Optional.",
+
+  "date": "",
+  "_date": "Date of the examination. Optional.",
+
+  "total_marks": 0,
+  "_total_marks": "Sum of every question's marks. Used for display only.",
+
+  "policy": {
+    "step_award": "",
+    "_step_award": "One sentence stating that every step is awarded in full or not at all.",
+
+    "step_value": 0,
+    "_step_value": "The mark value of one step, if uniform across the exam. Optional.",
+
+    "steps_independent": true,
+    "_steps_independent": "true means a later step in a question can be awarded even when an earlier step in the same question was not.",
+
+    "off_scheme_method": "",
+    "_off_scheme_method": "One sentence on how to grade a correct route that does not match any variant below.",
+
+    "note": "",
+    "_note": "Any other exam-wide policy note. Optional.",
+
+    "judgement_rule": [],
+    "_judgement_rule": "The judging rules from SKILL.md section 6, repeated here so the rubric is self-contained. Keep the two in agreement. They say how a page is read and how a decision is recorded. Rules on what earns marks in this exam go in each question's award_policy or in note, not here.",
+
+    "prescribed_method_questions": {},
+    "_prescribed_method_questions": "Map of question id to one sentence naming the required method, for questions where only that method may earn credit. Example: {\"Q4\": \"integration by parts\"}."
+  },
+
+  "questions": [
+    {
+      "id": "Q1",
+      "_id": "Question identifier, used as a column prefix in marks.csv.",
+
+      "marks": 0,
+      "_marks": "Total marks for this question, the sum of its steps.",
+
+      "title": "",
+      "_title": "Short title or topic of the question. Optional.",
+
+      "question": "",
+      "_question": "Required. The full statement of the question, copied from the question paper, including every given equation, set, matrix and option. The grader uses it to judge answers written in a form different from the key.",
+
+      "type": "",
+      "_type": "objective or subjective, as stated in the marking scheme. An objective question (fill in the blank, numerical, MCQ, MSQ) is graded on the final answer only. A subjective question is graded by its steps.",
+
+      "award_policy": "",
+      "_award_policy": "This exam's rules for awarding marks on this question, settled between the instructor and the grading manager. Examples: any value inside the accepted range earns the mark, in fractional or decimal form; an MCQ with more than one option ticked earns zero; the MSQ rule for partial credit; how a final answer written without justification is marked. If the marking scheme does not settle a rule the question needs, the manager asks the instructor before grading.",
+
+      "variants": [
+        {
+          "name": "standard",
+          "_name": "Name of this solution route. Every question needs at least one variant named \"standard\".",
+
+          "steps": [
+            {
+              "id": "A",
+              "_id": "Step identifier, unique within the question. Combined with the question id to make a marks.csv column, e.g. Q1A.",
+
+              "marks": 0,
+              "_marks": "Mark value of this step. All-or-nothing: never awarded in part.",
+
+              "criterion": "",
+              "_criterion": "What earns this step. State what forfeits it too, not only what a correct answer looks like.",
+
+              "credit_if_implied": false,
+              "_credit_if_implied": "true means the step is awarded when the idea is used correctly anywhere in the answer, without being stated separately.",
+
+              "expected_answer": "",
+              "_expected_answer": "The scheme's own worked line for this step, for reference during grading. Optional.",
+
+              "mapping_status": "",
+              "_mapping_status": "Note on how this step was derived from the marking scheme, useful while building the rubric. Optional, remove before use.",
+
+              "examples": [],
+              "_examples": "Instructor corrections gathered during calibration, phrased as what does and does not earn this step. Starts empty."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

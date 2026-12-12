@@ -1,0 +1,3 @@
+Pillow
+# Only needed when answer sheets are PDFs (pdftoppm also works):
+PyMuPDF
